@@ -5,10 +5,10 @@ Input files: Neuralynx creates new recording files every two hours, which leads 
 
 Different file types for Neuralynx:
 
-NCS contains the sampled signal for one channel
-NEV contains events
-NSE contains spikes and waveforms for mono-electrodes
-NTT contains spikes and waveforms for tetrodes
+- NCS contains the sampled signal for one channel
+- NEV contains events
+- NSE contains spikes and waveforms for mono-electrodes
+- NTT contains spikes and waveforms for tetrodes
 
 ## BlackRock
 
