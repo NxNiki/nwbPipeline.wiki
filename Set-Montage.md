@@ -10,7 +10,8 @@ The UI will save the setting to a JSON file:
 
 montage_Patient-<patientId>_exp-<expId>_<datetime>.json
 
-`{
+```
+{
  "PatientID": "1702",
  "ExperimentID": "46",
  "Headstages": {
@@ -19,7 +20,7 @@ montage_Patient-<patientId>_exp-<expId>_<datetime>.json
        "Micros": 8,
        "BrainLabel": "LPSP"
      },
-   …
+...
 
  "macroChannels": [
     [
@@ -27,19 +28,18 @@ montage_Patient-<patientId>_exp-<expId>_<datetime>.json
       1,
       4
     ],
-   …
+ ...
 
-"miscChannels": [
+ "miscChannels": [
     [
-      "REF",
-      5,
-      6
+      "LLE",
+      143
     ],
     [
-      "Biploar1",
-      29,
-      30
-    ]
+      "RUE",
+      144
+    ],
   ]
+...
 }
-`
+```
