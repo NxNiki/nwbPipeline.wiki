@@ -28,18 +28,16 @@ montage_Patient-<patientId>_exp-<expId>_<datetime>.json
       1,
       4
     ],
- ...
+    ...
+  ]
 
  "miscChannels": [
     [
       "LLE",
       143
     ],
-    [
-      "RUE",
-      144
-    ],
+    ...
   ]
-...
+
 }
 ```
