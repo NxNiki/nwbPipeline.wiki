@@ -31,6 +31,8 @@ We could convert these to uV floats, or even V floats, but we'd lose a ton of pr
 
 When you load the data, the conversion is not automatic because this would be slow (multiplying every number) and is often unnecessary. You don't need to convert if you're only viewing the data -- plot the raw data and scale the plot axis ticks according to data_conversion and data_units. Similarly, there are many operations you can do lazily or in int16 before there's any need to do the multiplication -- saving time and RAM.
 
+The Cereplex-E has 4 toggles on it. One of them is Wide vs Norm. This has to do with the filter characteristics, not the input range.
+
 Neuralynx data is also saved as 16-bit with a conversion value named `ADbitVolts` in the header. Multiplying the raw signal with this value will convert the unit to Volts. If `InputInverted` is True, multiply the signal by -1. Generally, we would expect negative spikes although we see positive spikes, for which there is not a good explanation.
 
 
