@@ -1,5 +1,5 @@
 
-Neuralynx
+# Neuralynx
 
 Input files: Neuralynx creates new recording files every two hours, which leads to multiple .ncs files with suffixes in long-duration recordings. New files are also created if the experimenter pauses and restarts the recording. This pipeline will create a single .mat file with the same filename for each .ncs file.
 
