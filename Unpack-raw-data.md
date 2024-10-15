@@ -45,10 +45,10 @@ D<patient_id>
    - <exp_date>-<unknown_id>.nev
 ```
 
-## Output file structure (This is consistent across devices):
+## Output file structure:
 
-The output files are stored in the Hoffman directory: HoffmanMount/data/PIPELINE_vc/ANALYSIS
-The file path for all channels is saved in channelFileNames.csv. Each row may have one/multiple file paths for segments/experiments of the same channel. As timestamps are consistent across channels, it is extracted for only one channel.
+The output files are consistent across devices and stored in the Hoffman directory: HoffmanMount/data/PIPELINE_vc/ANALYSIS
+The file path for all channels is saved in channelFileNames.csv. Each row may have one/multiple file paths for segments/experiments of the same channel. As timestamps are consistent across channels, they are extracted for only one channel.
 
 After the spike sorting and LFP extraction, raw CSC data (CSC_micro and CSC_macro) are moved to LTS to save storage on Hoffman.
 
