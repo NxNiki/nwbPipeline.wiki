@@ -6,8 +6,15 @@ For multi-exp analysis, we save the CSC separately, as this will let others be a
 
 ## References
 <a id="1">[1]</a> 
-Dijkstra, E. W. (1968). 
-A novel and fully automatic spike sorting implementation with variable number of features
-Communications of the ACM, 11(3), 147-148.
+@article{doi:10.1152/jn.00339.2018,
+  title={A novel and fully automatic spike sorting implementation with variable number of features},
+  author={Chaure, F. J. and Rey, H. G. and Quian Quiroga, R.},
+  journal={Journal of Neurophysiology},
+  year={2018},
+  volume={120}, 
+  number={4}, 
+  pages={1859-1871}, 
+  doi = {10.1152/jn.00339.2018},
+}
 
 
