@@ -1,5 +1,6 @@
 This step reads the raw CSC (Continuously Sample Channel) data (.ncs for Neuralynx) on Long Term Storage, fills NaNs in incomplete blocks, and saves the result in .mat files on Hoffman. 
-## Input file structure (Neuralynx)
+
+## Input file structure
 
 We should avoid hard-coding the structure of the input file into the pipeline, as it may change in the future, or new data sources with different structures might be introduced.
 
@@ -33,8 +34,9 @@ montage_Patient-<patientId>_exp-<expId>_<datetime>.json
 ```
 Using the connection table to map the Iowa data name to the name defined by the montage setting.
 
-## Input file structure (Blackrock):
-Example data on LTS: D574/EXP4_Screening2
+### Blackrock:
+
+Example data:
 
 ```
 montage_Patient-<patientId>_exp-<expId>_<datetime>.json
