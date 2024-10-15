@@ -6,6 +6,6 @@ For multi-exp analysis, we save the CSC separately, as this will let others be a
 
 ## References
 <a id="1">[1]</a> 
-F. J. Chaure, H. G. Rey and R. Quian Quiroga. Journal of Neurophysiology; 2018. [https://doi.org/10.1152/jn.00339.2018](https://www.physiology.org/doi/full/10.1152/jn.00339.2018)
+F. J. Chaure, H. G. Rey and R. Quian Quiroga. A novel and fully automatic spike sorting implementation with variable number of features. Journal of Neurophysiology; 2018. [https://doi.org/10.1152/jn.00339.2018](https://www.physiology.org/doi/full/10.1152/jn.00339.2018)
 
 
