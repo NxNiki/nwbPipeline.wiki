@@ -1,4 +1,4 @@
-We created a new pipeline based on the stuff in PDM and MultiExpAnalaysis by Emily and Chris Dao. It reads raw data from Neuralynx and Blackrock and saves the processed results in both .mat and .nwb format. This document lists the requirements of this pipeline based on the discussion with John, Soraya, and Emily. For now, we focus on MovieParadigm (a sequence of experiments watching 24 series) and Screening (a pilot experiment screening concept neurons). 
+We created the NWB pipeline based on Patient Data Manager (PDM) and MultiExpAnalaysis by Emily and Chris Dao. It reads raw data from Neuralynx and Blackrock and saves the processed results in both .mat and .nwb format. This document lists the requirements of this pipeline based on the discussion with John, Soraya, and Emily. For now, we focus on MovieParadigm (a sequence of experiments watching 24 series) and Screening (a pilot experiment screening concept neurons). 
 
 MovieParadigm is composed of multiple experiments, which create challenges in the consistency of spike sorting and make manual spike clustering cumbersome. We combine the results of automatic spike sorting to address this issue.
 
