@@ -12,7 +12,7 @@ NTT contains spikes and waveforms for tetrodes
 
 ## BlackRock
 
-BlackRock saves all channels in a single file with the extension .nsX (X: 2, 3, 5, etc). The old function of reading Blackrock data is cumbersome. This is replaced by an open-source Matlab toolbox: https://github.com/BlackrockNeurotech/NPMK/tree/master/NPMK. It allows reading data by channel thus simplifying the chunking logic and same memory usage.
+BlackRock saves all channels in a single file with the extension .nsX (X: 2, 3, 5, etc). The old function of reading Blackrock data is cumbersome. This is replaced by an open-source Matlab toolbox: [NPMK](https://github.com/BlackrockNeurotech/NPMK/tree/master/NPMK). It allows reading data by channel thus simplifying the chunking logic and save memory usage.
 
 The BlackRock data also contains the electrode names but is inconsistent with this pipeline's convention. This means we need to rename the file names for the unpacked data with the Montage configuration file (see [Set Montage](https://github.com/NxNiki/nwbPipeline/wiki/Set-Montage)).
 
