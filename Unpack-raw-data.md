@@ -6,8 +6,9 @@ We should avoid hard-coding the structure of the input file into the pipeline, a
 
 (G[A-D] is not necessary in the output files)
 
-### neuralynx UCLA:
+### neuralynx:
 
+#### UCLA:
 ```
 D<patient_id>
  - EXP<exp_id>_<exp_name>
@@ -19,7 +20,7 @@ D<patient_id>
      - Events_<suffix>.nev
 ```
 
-### neuralynx Iowa:
+#### Iowa:
 
 For Iowa data, we need the montage setting to rename the macro and micro channels:
 ```
@@ -33,6 +34,19 @@ montage_Patient-<patientId>_exp-<expId>_<datetime>.json
      - Events.nev
 ```
 Using the connection table to map the Iowa data name to the name defined by the montage setting.
+
+#### Header file: start time (Unix time)
+
+Order files for each channel:
+Both micro and macro channels may have multiple files for a single channel, with the suffix ‘_00001’. Unfortunately, these files do not always match the temporal order of recording. We need to check the header and reorder files for each channel. 
+
+> Event files must also be ordered (maybe with a different temporal order). We assume the suffix order is the same across all channels within the experiment. So, only the first channel will be checked to correct the order. Checking all the files will be time-consuming. 
+
+#### Incomplete blocks in .ncs files:
+
+Neuralynx system sends signals in blocks with 512 samples with a single timestamp of the beginning of the block. Sometimes, a block is not complete. In this case, the IO software we use (Nlx2MatCSC_v3 developed by Ueli Rutishauser) will fill the block with duplicated values. (See similar discussion here: https://groups.google.com/g/neuralensemble/c/m7BJlJRKuI0)
+
+Emily detects incomplete blocks and fills them with NaNs in her function: Nlx_readCSC.m in PDM. We use her solution to unpack the raw data.
 
 ### Blackrock:
 
@@ -80,13 +94,7 @@ data will be saved in int16 type with a scaling variable ADBitVolts. The raw sig
 signal = data * ADBitVolts;
 ```
 
-## Incomplete blocks in .ncs files:
-
-Neuralynx system sends signals in blocks with 512 samples with a single timestamp of the beginning of the block. Sometimes, a block is not complete. In this case, the IO software we use (Nlx2MatCSC_v3 developed by Ueli Rutishauser) will fill the block with duplicated values. (See similar discussion here: https://groups.google.com/g/neuralensemble/c/m7BJlJRKuI0)
-
-Emily detects incomplete blocks and fills them with NaNs in her function: Nlx_readCSC.m in PDM. We use her solution to unpack the raw data.
-
-Timestamps:
+## Timestamps:
 
 The raw data timestamps are in Unix time (in seconds) in the .ncs files. They are directly read by Nlx_readCSC.m and saved in the file lfpTimeStamps_001.mat for macro and micro channels, respectively.
 
@@ -100,14 +108,6 @@ Blackrock does not use Unix time
 
 Blackrock does not save long files in multiple segments. I need to figure out how to stitch timestamps of multiple segments. 
 
-## Header file: start time (Unix time)
-
-### Order files for each channel:
-Both micro and macro channels may have multiple files for a single channel, with the suffix ‘_00001’. Unfortunately, these files do not always match the temporal order of recording. We need to check the header and reorder files for each channel. 
-
-Note: Event files must also be ordered (maybe with a different temporal order).
-
-Note: We assume the suffix order is the same across all channels within the experiment. So, only the first channel will be checked to correct the order. Checking all the files will be time-consuming. 
 
 ## One more thing:
 For microelectrodes, we may use remove Power Line Interference (removePLI) to increase data quality for spike detection. In this case, signalRemovePLI will be added to the output of unpacked files. This takes extra space and running time. It can be removed by setting arguments in read_CSC.m. See:
